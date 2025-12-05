@@ -3,7 +3,6 @@ import 'package:app_agendamento/core/firebase/messaging/app_messaging.dart';
 import 'package:app_agendamento/core/flavor/flavor_config.dart';
 import 'package:app_agendamento/core/route/app_routes.dart';
 import 'package:app_agendamento/core/theme/app_theme.dart';
-import 'package:app_agendamento/core/utils/no_glow_behavior.dart';
 import 'package:app_agendamento/core/widgets/alert/alert_area.dart';
 import 'package:app_agendamento/features/auth/data/session/session_cubit.dart';
 import 'package:device_preview/device_preview.dart';
@@ -12,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+
 import 'firebase_options.dart';
 
 Future<void> bootstrap(FlavorConfig config) async {
@@ -68,16 +68,15 @@ class _AppState extends State<App> {
                 .light()
                 .colorScheme
                 .copyWith(
-              background: Colors.white,
+              surface: Colors.white,
             ),
             textSelectionTheme: TextSelectionThemeData(
               cursorColor: t.primary,
               selectionHandleColor: t.primary,
-              selectionColor: t.primary.withOpacity(0.3),
+              selectionColor: t.primary.withValues(alpha: 0.3),
             ),
-            highlightColor: t.primary.withOpacity(0.1),
-            splashColor: t.primary.withOpacity(0.1),
-            useMaterial3: true,
+            highlightColor: t.primary.withValues(alpha: 0.1),
+            splashColor: t.primary.withValues(alpha: 0.1),
           ),
           locale: DevicePreview.locale(context),
           builder: (context, child) {
